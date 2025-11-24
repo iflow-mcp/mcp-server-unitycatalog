@@ -99,13 +99,13 @@ class DeleteFunction(BaseModel):
 Content: TypeAlias = Union[TextContent, ImageContent, EmbeddedResource]
 # Represents MCP tool implementations.
 UnityCatalogAiFunction: TypeAlias = Callable[
-    [RequestContext[ServerSession], UnitycatalogFunctionClient, dict], list[Content]
+    [RequestContext, UnitycatalogFunctionClient, dict], list[Content]
 ]
 
 
 @observe(by=LOGGER, args=[2])
 def _list_functions(
-    context: RequestContext[ServerSession],
+    context: RequestContext,
     client: UnitycatalogFunctionClient,
     arguments: dict,
 ) -> list[Content]:
@@ -138,7 +138,7 @@ def _list_functions(
 
 @observe(by=LOGGER, args=[2])
 def _get_function(
-    context: RequestContext[ServerSession],
+    context: RequestContext,
     client: UnitycatalogFunctionClient,
     arguments: dict,
 ) -> list[Content]:
@@ -172,7 +172,7 @@ def _get_function(
 
 @observe(by=LOGGER, args=[2])
 def _create_function(
-    context: RequestContext[ServerSession],
+    context: RequestContext,
     client: UnitycatalogFunctionClient,
     arguments: dict,
 ) -> list[Content]:
@@ -216,7 +216,7 @@ def _create_function(
 
 @observe(by=LOGGER, args=[2])
 def _delete_function(
-    context: RequestContext[ServerSession],
+    context: RequestContext,
     client: UnitycatalogFunctionClient,
     arguments: dict,
 ) -> list[Content]:
